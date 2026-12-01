@@ -222,3 +222,54 @@ header.fixed[data-bar="light"] :is([class~="bg-ink-2/95"],[class~="bg-ink/95"]) 
 /* Pinch Jobs case photo (prod/overrides/assets/brand/case-pinchjobs.jpg): the main person is on the right,
    so frame towards her and the faces in every crop (tall card on the home page, wide strip on the case). */
 img[src*="case-pinchjobs"]{object-position:66% 32%!important}
+
+/* Blog post «¿Qué te está devolviendo tu inversión en IA?» (prod/posts/): flow diagram, formula and tables */
+.roi-fig{margin:36px 0 8px;padding:24px;border-radius:var(--radius-xl,20px);background:var(--brand-paper-2,#fff);border:1px solid var(--indigo-100,#e3e1ff)}
+.roi-fig-t{margin:0 0 18px!important;font:600 15px/1.3 var(--font-family-display);color:var(--brand-ink)}
+.roi-fig figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--cool-500);text-align:center}
+.roi-flow{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.roi-step,.roi-q{padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--brand-ink) 18%,transparent);background:#fff;text-align:center}
+.roi-step b,.roi-q b,.roi-out b{display:block;font:600 15px/1.3 var(--font-family-display);color:var(--brand-ink)}
+.roi-step span,.roi-out span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--cool-500)}
+.roi-q{border-style:solid;border-color:var(--brand-accent);background:color-mix(in srgb,var(--brand-accent) 6%,#fff)}
+.roi-ar{display:block;align-self:center;width:2px;height:16px;background:color-mix(in srgb,var(--brand-ink) 25%,transparent);position:relative}
+.roi-ar::after{content:"";position:absolute;left:50%;bottom:-2px;width:8px;height:8px;border-right:2px solid color-mix(in srgb,var(--brand-ink) 35%,transparent);border-bottom:2px solid color-mix(in srgb,var(--brand-ink) 35%,transparent);transform:translateX(-50%) rotate(45deg)}
+.roi-out{list-style:none;margin:0!important;padding:0!important;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.roi-out li{margin:0!important;padding:10px 14px;border-radius:12px;text-align:center;border:1.5px solid}
+.roi-out li::before{display:none!important}
+.roi-out .ok{border-color:#3a7bd5;background:#eaf2fd}
+.roi-out .no{border-color:#d0464f;background:#fff}
+.roi-out .un{border-color:color-mix(in srgb,var(--brand-ink) 30%,transparent);border-style:dashed;background:#fff}
+.roi-out .wait{border-color:color-mix(in srgb,var(--brand-ink) 30%,transparent);border-style:dashed;background:#fafafd}
+@media (min-width:900px){
+  .roi-flow{flex-direction:row;align-items:center}
+  .roi-step,.roi-q{flex:0 0 auto;max-width:170px}
+  .roi-ar{width:22px;height:2px;align-self:center}
+  .roi-ar::after{left:auto;right:-1px;bottom:50%;transform:translateY(50%) rotate(-45deg)}
+  .roi-out{flex:1;grid-template-columns:1fr}
+}
+.roi-formula{margin:24px 0;padding:22px 24px;border-radius:var(--radius-xl,20px);background:var(--indigo-50,#f3f2ff);border:1px solid var(--indigo-100,#e3e1ff);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;font-family:var(--font-family-display);color:var(--brand-ink);text-align:center}
+.roi-f-l{font-weight:600;font-size:18px}
+.roi-f-eq{font-size:22px;color:var(--brand-accent)}
+.roi-frac{display:inline-flex;flex-direction:column;align-items:stretch;font-size:16px}
+.roi-frac>span:first-child{padding:0 6px 6px;border-bottom:2px solid var(--brand-ink)}
+.roi-frac>span:last-child{padding:6px 6px 0}
+.roi-tw{margin:24px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.roi-table{width:100%;background:#fff;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.45;border:1px solid var(--indigo-100,#e3e1ff);border-radius:14px;overflow:hidden}
+.roi-table th{padding:12px 14px;text-align:left;font:600 13px/1.3 var(--font-family-sans);letter-spacing:.04em;color:var(--cool-500);background:var(--indigo-50,#f3f2ff)}
+.roi-table td{padding:12px 14px;border-top:1px solid var(--indigo-100,#e3e1ff);color:var(--brand-ink);vertical-align:top}
+.roi-table td+td,.roi-table th+th{border-left:1px solid var(--indigo-100,#e3e1ff)}
+.roi-table tr.hl td{font-weight:700;background:color-mix(in srgb,var(--brand-accent) 5%,#fff)}
+.roi-caps td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:639px){
+  .roi-caps,.roi-caps tbody,.roi-caps tr,.roi-caps td{display:block;border-left:0!important}
+  .roi-caps thead{display:none}
+  .roi-caps tr{border-top:1px solid var(--indigo-100,#e3e1ff)}
+  .roi-caps tr:first-child{border-top:0}
+  .roi-caps td{border-top:0;padding:4px 16px}
+  .roi-caps td:first-child{padding-top:14px;white-space:normal}
+  .roi-caps td:last-child{padding-bottom:14px}
+  .roi-caps td+td::before{content:attr(data-h) ": ";font-weight:600;color:var(--cool-500)}
+}
+.roi-q7 li::marker{font-weight:700;color:var(--brand-accent)}

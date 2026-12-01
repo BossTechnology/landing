@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050510;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||1600,H=+q.get('h')||760;
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const s=Math.min(W/1600,H/760*1.0); // scale for strokes
+// background
+let bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#05051a');bg.addColorStop(1,'#07061a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+const glow=(x,y,r,c,a)=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,c.replace('A',a));rg.addColorStop(1,c.replace('A',0));g.fillStyle=rg;g.fillRect(0,0,W,H)};
+glow(W*.42,H*.5,H*.95,'rgba(70,60,220,A)',.30);glow(W*.80,H*.48,H*.55,'rgba(255,196,80,A)',.16);
+// grid
+g.strokeStyle='rgba(150,146,255,.045)';g.lineWidth=1;for(let x=0;x<W;x+=56*s){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=56*s){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+const gx=W*.47,gy=H*.5,gh=H*.6,gw=Math.max(64*s,W*.045);
+// incoming claims
+const N=38;for(let i=0;i<N;i++){const y0=H*(-.05+1.1*i/(N-1))+(R()-.5)*20,ty=gy+(i/(N-1)-.5)*gh*.82;
+ const col=R()<.22?'rgba(240,190,90,':'rgba(150,146,255,';const a=.18+R()*.35;g.strokeStyle=col+a+')';g.lineWidth=(.8+R()*1.1)*s;
+ g.beginPath();g.moveTo(-10,y0);g.bezierCurveTo(W*.18,y0,W*.30,ty,gx-gw/2,ty);g.stroke();
+ for(let k=0;k<2;k++){const t=R();const a1=1-t;const bx=a1*a1*a1*-10+3*a1*a1*t*W*.18+3*a1*t*t*W*.30+t*t*t*(gx-gw/2),by=a1*a1*a1*y0+3*a1*a1*t*y0+3*a1*t*t*ty+t*t*t*ty;
+  g.beginPath();g.arc(bx,by,(1.6+R()*1.6)*s,0,7);g.fillStyle=col+(.6+R()*.4)+')';g.fill()}}
+// gate (glass)
+g.save();g.shadowColor='rgba(120,110,255,.8)';g.shadowBlur=40*s;
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+rr(gx-gw/2,gy-gh/2,gw,gh,gw/2);let gg=g.createLinearGradient(gx-gw/2,0,gx+gw/2,0);gg.addColorStop(0,'rgba(120,110,255,.18)');gg.addColorStop(.5,'rgba(190,185,255,.10)');gg.addColorStop(1,'rgba(120,110,255,.22)');g.fillStyle=gg;g.fill();g.restore();
+rr(gx-gw/2,gy-gh/2,gw,gh,gw/2);g.strokeStyle='rgba(170,165,255,.75)';g.lineWidth=2*s;g.stroke();
+// ledger marks inside gate
+const states=['ok','no','ok','wait','ok','no','ok','wait','ok'];const n=states.length,step=gh*.78/(n-1);
+states.forEach((st,i)=>{const y=gy-gh*.39+i*step,x=gx,r=gw*.26;
+ if(st==='ok'){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='rgba(255,200,90,.95)';g.shadowColor='#ffc85a';g.shadowBlur=14*s;g.fill();g.shadowBlur=0;
+  g.strokeStyle='#2a1d05';g.lineWidth=2.4*s;g.beginPath();g.moveTo(x-r*.45,y+r*.02);g.lineTo(x-r*.1,y+r*.38);g.lineTo(x+r*.5,y-r*.35);g.stroke()}
+ else if(st==='no'){g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle='rgba(232,110,120,.8)';g.lineWidth=2*s;g.stroke();g.beginPath();g.moveTo(x-r*.38,y-r*.38);g.lineTo(x+r*.38,y+r*.38);g.moveTo(x+r*.38,y-r*.38);g.lineTo(x-r*.38,y+r*.38);g.stroke()}
+ else{g.setLineDash([3*s,3*s]);g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle='rgba(190,185,255,.7)';g.lineWidth=1.6*s;g.stroke();g.setLineDash([])}
+ // outgoing
+ if(st==='ok'){const tx=W*.80,ty=gy+(i-(n-1)/2)*H*.012;g.strokeStyle='rgba(255,200,90,.75)';g.lineWidth=2*s;g.beginPath();g.moveTo(x+gw/2,y);g.bezierCurveTo(W*.62,y,W*.68,ty,tx,ty);g.stroke()}
+ if(st==='no'){g.strokeStyle='rgba(232,110,120,.22)';g.setLineDash([5*s,7*s]);g.lineWidth=1.4*s;g.beginPath();g.moveTo(x+gw/2,y);g.lineTo(x+gw/2+W*.09,y+(y-gy)*.25);g.stroke();g.setLineDash([])}
+});
+// confirmed node
+const nx=W*.80,ny=gy;[.26,.19,.12].forEach((k,i)=>{g.beginPath();g.arc(nx,ny,H*k,0,7);g.strokeStyle=`rgba(255,200,90,${.08+i*.05})`;g.lineWidth=1.2*s;g.stroke()});
+glow(nx,ny,H*.16,'rgba(255,205,100,A)',.55);
+for(let i=0;i<9;i++){const a=R()*7,d=H*(.06+R()*.12),x=nx+Math.cos(a)*d*1.3,y=ny+Math.sin(a)*d;g.strokeStyle='rgba(255,210,110,.45)';g.lineWidth=1*s;g.beginPath();g.moveTo(nx,ny);g.lineTo(x,y);g.stroke();g.beginPath();g.arc(x,y,(2.4+R()*2.5)*s,0,7);g.fillStyle='rgba(255,214,120,.95)';g.fill()}
+g.beginPath();g.arc(nx,ny,H*.028,0,7);g.fillStyle='#ffd77a';g.shadowColor='#ffcf5a';g.shadowBlur=40*s;g.fill();g.shadowBlur=0;
+document.body.dataset.ready=1;
+</script></body></html>

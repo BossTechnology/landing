@@ -18,6 +18,19 @@ Todo lo necesario para producción vive fuera de esos archivos y se aplica al co
 `vercel.json` es lo que garantiza que la capa se aplique en Vercel: aunque una sincronización sobrescriba
 `package.json`, el comando de compilación de `vercel.json` sigue ejecutando `prod/build.mjs`.
 
+## Artículos del blog
+
+Cada archivo `prod/posts/*.mjs` es un artículo (uno por idioma: `retorno-inversion-ia.es.mjs` y
+`ai-investment-return.en.mjs`). Al compilar, `prod/build.mjs` monta la página sobre un post existente del
+artefacto (`template`), así que el header, el footer y los estilos son los del artefacto, y sustituye título,
+metadatos, portada, índice, cuerpo, relacionados y llamada final. Si el artefacto cambia la estructura de sus
+posts y alguna pieza no se encuentra, la compilación se detiene con un mensaje en vez de publicar algo roto.
+También añade la tarjeta del artículo la primera en el blog y en el carrusel de la portada.
+
+Para publicar otro: copia un `.mjs`, cambia el contenido y la ruta (`file`, `alt`), y pon sus imágenes en
+`prod/overrides/assets/blog/` (portada 1600×760, miniatura 1600×1000 y, opcional, imagen para compartir
+1200×630). `prod/posts/cover-roi.html` es la fuente de las imágenes de este artículo.
+
 ## URLs limpias
 
 Las páginas se publican sin `.html` (`/es/compania`, `/en/casos/caso-4`, `/en`). `prod/build.mjs` reescribe a esas URLs
